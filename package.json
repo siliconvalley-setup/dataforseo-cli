@@ -1,6 +1,6 @@
 {
   "name": "@reallroboto/dfs",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "bin": {
     "dfs": "dist/bin/dfs.js"
