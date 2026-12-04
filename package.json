@@ -24,13 +24,13 @@
   "files": [
     "dist/"
   ],
-  "homepage": "https://github.com/realroboto/dataforseo-cli#readme",
+  "homepage": "https://github.com/siliconvalley-setup/dataforseo-cli#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/realroboto/dataforseo-cli.git"
+    "url": "git+https://github.com/siliconvalley-setup/dataforseo-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/realroboto/dataforseo-cli/issues"
+    "url": "https://github.com/siliconvalley-setup/dataforseo-cli/issues"
   },
   "license": "MIT",
   "publishConfig": {
