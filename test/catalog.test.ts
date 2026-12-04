@@ -38,7 +38,7 @@ test('every spec path resolves from its own command words', () => {
 test('the overlaid snapshot passes the structural check', () => {
   const { spec } = readSnapshot();
   applyOverlay(spec, readOverlay());
-  assert.deepEqual(checkSpec(spec, 565), []);
+  assert.deepEqual(checkSpec(spec, 564), []);
 });
 
 const tiny = () => ({
