@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
+import { newestSpec } from '../scripts/newest-spec.ts';
 import { report, specProblems } from '../scripts/spec-check.ts';
-import { readOverlay, readSnapshot, type Spec } from '../src/catalog.ts';
+import { COMMITS_URL, rawUrl, readOverlay, readSnapshot, type Spec } from '../src/catalog.ts';
 import { RULES } from '../src/pricing.ts';
+import { fakeFetch } from './helpers/fetch.ts';
 
 // `pnpm spec:check` is a script, not a dfs command: the check function is its seam (no network).
 const conditions = (change: (spec: Spec) => void, overlay = readOverlay()) => {
@@ -124,13 +126,14 @@ test('condition 7: a *_filters request field with a typed items schema', () => {
   );
 });
 
-test('spec.yml: weekly and on dispatch, no secrets, no third-party action, self re-enable, forced failure', () => {
+test('spec.yml: weekly and on dispatch, no secrets, job token to the check, no third-party action, self re-enable, forced failure', () => {
   const text = readFileSync(join(import.meta.dirname, '..', '.github/workflows/spec.yml'), 'utf8');
   const wf = parse(text);
   assert.deepEqual(wf.on, { schedule: [{ cron: '17 6 * * 1' }], workflow_dispatch: null });
   assert.equal(wf.permissions.actions, 'write');
   assert.doesNotMatch(text, /secrets\./);
-  const steps: { uses?: string; run?: string; if?: string }[] = wf.jobs.spec.steps;
+  const steps: { uses?: string; run?: string; if?: string; env?: Record<string, string> }[] =
+    wf.jobs.spec.steps;
   for (const s of steps) if (s.uses) assert.match(s.uses, /^actions\//);
   const enable = steps.findIndex((s) =>
     /^gh api -X PUT "repos\/\$\{\{ github\.repository \}\}\/actions\/workflows\/spec\.yml\/enable"$/.test(
@@ -140,6 +143,10 @@ test('spec.yml: weekly and on dispatch, no secrets, no third-party action, self 
   const check = steps.findIndex((s) => s.run === 'pnpm spec:check');
   const force = steps.findIndex((s) => s.if === "vars.SPEC_CHECK_FORCE_FAIL == '1'");
   assert.ok(enable >= 0 && check > enable && force > enable, 'enable, check, forced failure');
+  // The job's own token, not a secret: the commits API limits anonymous calls per runner IP (#67).
+  const env = steps[check].env ?? {};
+  assert.deepEqual(Object.keys(env), ['GITHUB_TOKEN']);
+  assert.match(env.GITHUB_TOKEN, /^\$\{\{ github\.token \}\}$/);
   assert.match(steps[force].run ?? '', /exit 1/);
 });
 
@@ -161,4 +168,52 @@ test('job summary lists paths added and removed against the snapshot, and the pr
   assert.match(text, /### Paths removed \(1\)\n\n- `\/v3\/appendix\/status`/);
   assert.match(text, /- `2: \/v3\/serp\/google\/new\/live: no price rule, not free`/);
   assert.equal(report(readSnapshot().spec, 'x', 'y').failed, false);
+});
+
+// The newest master spec, as spec:check and spec:snapshot fetch it (#67).
+const SHA = 'abc1234def5678901234567890123456789abcde';
+const github = (raw = () => new Response('paths: {}\n')) =>
+  fakeFetch((url) =>
+    url === COMMITS_URL
+      ? Response.json([{ sha: SHA, commit: { committer: { date: '2026-11-23T08:00:00Z' } } }])
+      : raw(),
+  );
+const auth = (init?: RequestInit) => new Headers(init?.headers).get('authorization');
+
+test('newest spec: the commits call sends GH_TOKEN, else GITHUB_TOKEN, as a bearer token; the raw file none', async () => {
+  const cases: [NodeJS.ProcessEnv, string | null][] = [
+    [{}, null],
+    [{ GITHUB_TOKEN: '' }, null],
+    [{ GITHUB_TOKEN: 't1' }, 'Bearer t1'],
+    [{ GH_TOKEN: 't2', GITHUB_TOKEN: 't1' }, 'Bearer t2'],
+  ];
+  for (const [env, want] of cases) {
+    const { fetch, calls } = github();
+    const newest = await newestSpec({ env, fetch });
+    assert.deepEqual(newest, { sha: SHA, date: '2026-11-23T08:00:00Z', spec: { paths: {} } });
+    assert.deepEqual(
+      calls.map((c) => [c.url, auth(c.init)]),
+      [
+        [COMMITS_URL, want],
+        [rawUrl(SHA), null],
+      ],
+    );
+  }
+});
+
+test('newest spec: a failed call names its status, and the rate-limit headers when GitHub sends them', async () => {
+  const limited = fakeFetch(
+    () =>
+      new Response('{"message":"API rate limit exceeded"}', {
+        status: 403,
+        headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1763884800' },
+      }),
+  );
+  await assert.rejects(newestSpec({ env: {}, fetch: limited.fetch }), {
+    message: `${COMMITS_URL}: HTTP 403 (x-ratelimit-remaining 0, x-ratelimit-reset 1763884800)`,
+  });
+  const missing = github(() => new Response('Not Found', { status: 404 }));
+  await assert.rejects(newestSpec({ env: {}, fetch: missing.fetch }), {
+    message: `${rawUrl(SHA)}: HTTP 404`,
+  });
 });

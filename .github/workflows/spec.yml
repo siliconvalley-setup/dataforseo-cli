@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 # actions: write for the self re-enable only. No secrets: the newest vendor spec is public.
+# The job's own token lifts the commits API limit that runners share by IP (#67).
 permissions:
   contents: read
   actions: write
@@ -27,6 +28,8 @@ jobs:
       - run: npm install --global "$(jq -r .packageManager package.json)"
       - run: pnpm install --frozen-lockfile
       - run: pnpm spec:check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       # Alert check (owner setup checklist 7): repository variable SPEC_CHECK_FORCE_FAIL=1.
       - if: vars.SPEC_CHECK_FORCE_FAIL == '1'
         run: |
