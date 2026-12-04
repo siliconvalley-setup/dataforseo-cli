@@ -44,3 +44,5 @@ jobs:
       - run: npm stage publish --provenance
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Diagnosis of the v0.2.2 E401: prints npm's OIDC token exchange reason. Remove after.
+          NPM_CONFIG_LOGLEVEL: verbose
