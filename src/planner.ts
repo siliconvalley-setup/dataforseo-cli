@@ -118,7 +118,7 @@ function queryOf(ep: Endpoint, arg: string | undefined, schemas: Schemas) {
   const query = new URLSearchParams();
   for (const k of Object.keys(v).sort()) {
     const x = v[k];
-    // shortcut: scalar values only (spec 8f32867 has boolean ones), add OpenAPI form
+    // shortcut: scalar values only (spec f80d358 has boolean ones), add OpenAPI form
     // serialization when the spec gets an array or object query parameter.
     if (!['string', 'number', 'boolean'].includes(typeof x)) {
       throw new DfsError(3, `params.${k}: want a string, number or boolean`);

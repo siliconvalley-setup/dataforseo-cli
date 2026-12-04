@@ -16,7 +16,7 @@ const RAW = `https://raw.githubusercontent.com/dataforseo/OpenApiDocumentation/$
 const SNAPSHOT_SHA = readSnapshot().sha;
 
 const commits = (sha: string, etag: string) =>
-  new Response(JSON.stringify([{ sha, commit: { committer: { date: '2026-11-14T08:00:00Z' } } }]), {
+  new Response(JSON.stringify([{ sha, commit: { committer: { date: '2026-11-23T08:00:00Z' } } }]), {
     headers: { etag },
   });
 // The snapshot spec plus one GET path, as JSON text (JSON is YAML).
@@ -85,7 +85,7 @@ test('a new SHA: raw fetch by SHA, check, atomic cache; --version shows the cach
   assert.deepEqual(cached.spec, JSON.parse(newSpec()));
 
   const v = await dfs(['--version'], { env });
-  assert.match(v.stdout, /^dfs \d+\.\d+\.\d+ \(spec abc1234, 2026-11-14\)\n$/);
+  assert.match(v.stdout, /^dfs \d+\.\d+\.\d+ \(spec abc1234, 2026-11-23\)\n$/);
   // The same SHA again: no raw fetch.
   const again = fakeFetch(() => commits(NEW_SHA, '"e3"'));
   await dfs(['--help'], { env, fetch: again.fetch, now: at(T0 + 25 * HOUR) }, { specCheck: true });
@@ -165,7 +165,7 @@ const failures: [string, (url: string) => Response | Promise<Response>, RegExp][
               for (const p of Object.keys(s.paths).slice(0, 100)) delete s.paths[p];
             }),
           ),
-    /path count fell from 565 to 466/,
+    /path count fell from 564 to 465/,
   ],
   [
     'a path parameter not in the path',
@@ -236,10 +236,10 @@ for (const [name, respond, reason] of failures) {
     const { fetch, calls } = fakeFetch(respond);
     const r = await dfs(['--help'], { env, fetch }, { specCheck: true });
     assert.equal(r.code, 0);
-    assert.match(r.stdout, /\(spec 8f32867, 2026-11-13\)/);
+    assert.match(r.stdout, /\(spec f80d358, 2026-11-22\)/);
     const lines = r.stderr.split('\n').filter(Boolean);
     assert.equal(lines.length, 1);
-    assert.match(lines[0], /^dfs: warning: spec check failed, keeping spec 8f32867: /);
+    assert.match(lines[0], /^dfs: warning: spec check failed, keeping spec f80d358: /);
     assert.match(lines[0], reason);
     assert.match(lines[0], /next try in 1 h$/);
 
@@ -290,7 +290,7 @@ test('a failed check after a cache swap keeps the cache and the old ETag', async
   const bad = fakeFetch((url) =>
     url === COMMITS
       ? new Response(
-          JSON.stringify([{ sha: newer, commit: { committer: { date: '2026-11-15T08:00:00Z' } } }]),
+          JSON.stringify([{ sha: newer, commit: { committer: { date: '2026-11-24T08:00:00Z' } } }]),
           { headers: { etag: '"e2"' } },
         )
       : new Response('', { status: 502 }),

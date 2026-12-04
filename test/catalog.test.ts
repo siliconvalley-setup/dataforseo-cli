@@ -20,7 +20,7 @@ function exampleFaults(spec: Spec) {
 
 test('the 272 request examples validate on the overlaid spec only', () => {
   const vendor = readSnapshot().spec;
-  assert.deepEqual(exampleFaults(vendor), { examples: 272, name: 5, type: 86, null: 0 });
+  assert.deepEqual(exampleFaults(vendor), { examples: 272, name: 0, type: 90, null: 0 });
   const overlaid = readSnapshot().spec;
   assert.deepEqual(applyOverlay(overlaid, readOverlay()), []);
   assert.deepEqual(exampleFaults(overlaid), { examples: 272, name: 0, type: 0, null: 0 });
@@ -28,7 +28,7 @@ test('the 272 request examples validate on the overlaid spec only', () => {
 
 test('every spec path resolves from its own command words', () => {
   const catalog = openCatalog();
-  assert.equal(catalog.endpoints.length, 565);
+  assert.equal(catalog.endpoints.length, 564);
   for (const ep of catalog.endpoints) {
     const words = ep.words.map((w) => (w.startsWith('<') ? 'x1' : w));
     assert.equal(catalog.resolve(words).node.endpoint?.path, ep.path);
@@ -38,7 +38,7 @@ test('every spec path resolves from its own command words', () => {
 test('the overlaid snapshot passes the structural check', () => {
   const { spec } = readSnapshot();
   applyOverlay(spec, readOverlay());
-  assert.deepEqual(checkSpec(spec, 565), []);
+  assert.deepEqual(checkSpec(spec, 564), []);
 });
 
 const tiny = () => ({

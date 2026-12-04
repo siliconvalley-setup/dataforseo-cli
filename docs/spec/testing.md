@@ -18,7 +18,7 @@ status: stable
 - The Store is real `node:sqlite` in a temp dir, never mocked (34:124).
 - Fixtures (34:117–119): sandbox responses recorded on the Mac by `pnpm fixtures:record` (free), cut to a few items, committed. Hand-written cases that the sandbox cannot produce: 40106 partial, 40601/40602 pending, 40203 spend limit, 50401 timeout, real cost above the estimate, connection lost after send.
 - Coverage checklist, not a percentage (34:120–124):
-  1. Every spec path (565) yields a command and its `--help`; every request example (272) passes `--dry-run` unmodified, on the overlaid spec.
+  1. Every spec path (564) yields a command and its `--help`; every request example (272) passes `--dry-run` unmodified, on the overlaid spec.
   2. Every exit code 0–6 has at least one test.
   3. Every cost-guard rule: ceiling, unknown price, unbounded price, `--page-all` stop, real cost above the estimate, the `--dry-run` estimate and guard beside a Reuse candidate. `--page-all` stop rules: `test/pages.test.ts` (page-1 refusal, later stop line, unknown price under an explicit ceiling, a page with no cost in its response, price tree refresh before a reused page 1). Real cost above the estimate on a `+run` post: `test/lifecycle.test.ts` "a +run post above its estimate warns after its status line".
   4. Store: save before print, search, failed save and import, a Store that cannot open (Store handle: a read before the send exits 5, nothing sent), a refused task row write (Task ledger: one warning text, sync time kept), two processes at once, `node:sqlite` smoke test.

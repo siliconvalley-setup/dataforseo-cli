@@ -1,9 +1,9 @@
-overlay.actions: 89
+overlay.actions: 97
 overlay.no_effect: []
-inventory.paths: 565
+inventory.paths: 564
 inventory.modules: 12 ['ai_optimization', 'app_data', 'appendix', 'backlinks', 'business_data', 'content_analysis', 'dataforseo_labs', 'domain_analytics', 'keywords_data', 'merchant', 'on_page', 'serp']
-inventory.methods_per_path: {1: 565}
-inventory.non_path_params: 0
+inventory.methods_per_path: {1: 564}
+inventory.non_path_params: 5
 inventory.post_body_not_array: []
 inventory.servers: ['https://api.dataforseo.com', 'https://sandbox.dataforseo.com']
 inventory.ai_suffix_paths: []
@@ -28,4 +28,4 @@ post.other: ['serp/id_list', 'serp/errors', 'serp/screenshot', 'serp/ai_summary'
 tree.endpoint_and_level: ['ai_optimization/chat_gpt/llm_scraper/locations', 'app_data/google/locations', 'business_data/google/locations', 'business_data/tripadvisor/locations', 'keywords_data/dataforseo_trends/locations', 'keywords_data/google_ads/locations', 'keywords_data/google_trends/locations', 'merchant/amazon/locations', 'merchant/google/locations', 'on_page/content_parsing', 'serp/baidu/locations', 'serp/bing/locations', 'serp/google/locations', 'serp/seznam/locations', 'serp/yahoo/locations', 'serp/youtube/locations']
 tree.hand_word_clash: ['app_data/apple/app_listings/search/live', 'app_data/google/app_listings/search/live', 'business_data/business_listings/search/live', 'business_data/tripadvisor/search/task_get/{id}', 'business_data/tripadvisor/search/task_post', 'business_data/tripadvisor/search/tasks_ready', 'business_data/trustpilot/search/task_get/{id}', 'business_data/trustpilot/search/task_post', 'business_data/trustpilot/search/tasks_ready', 'content_analysis/search/live']
 tree.path_params: {'country': 15, 'id': 100, 'shop_ad_aclk': 1}
-request.estimate_paging_fields: {'limit': 85, 'offset': 83, 'depth': 56, 'priority': 56, 'tag': 235, 'max_crawl_pages': 29, 'offset_token': 12, 'search_after_token': 5}
+request.estimate_paging_fields: {'limit': 85, 'offset': 83, 'depth': 56, 'priority': 55, 'tag': 235, 'max_crawl_pages': 29, 'offset_token': 12, 'search_after_token': 5}

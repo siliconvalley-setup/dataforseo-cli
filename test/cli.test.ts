@@ -16,7 +16,7 @@ writeFileSync(join(env.DFS_CONFIG_DIR, 'spec-check.json'), JSON.stringify({ chec
 // Bin wiring only (seam 2); every CLI behavior is tested in-process in run.test.ts.
 test('--version shows the snapshot SHA and date from the bin', async () => {
   const { stdout } = await promisify(execFile)('node', [BIN, '--version'], { env });
-  assert.match(stdout, /^dfs \d+\.\d+\.\d+ \(spec 8f32867, 2026-11-13\)\n$/);
+  assert.match(stdout, /^dfs \d+\.\d+\.\d+ \(spec f80d358, 2026-11-22\)\n$/);
 });
 
 test('--help exits 0', async () => {

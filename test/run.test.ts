@@ -20,10 +20,10 @@ const MODULES = [
 
 test('--version shows the dfs version and the snapshot SHA and date', async () => {
   const { sha, date } = readSnapshot();
-  assert.equal(`${sha.slice(0, 7)} ${date.slice(0, 10)}`, '8f32867 2026-11-13');
+  assert.equal(`${sha.slice(0, 7)} ${date.slice(0, 10)}`, 'f80d358 2026-11-22');
   const { code, stdout, stderr } = await dfs(['--version']);
   assert.equal(code, 0);
-  assert.match(stdout, /^dfs \d+\.\d+\.\d+ \(spec 8f32867, 2026-11-13\)\n$/);
+  assert.match(stdout, /^dfs \d+\.\d+\.\d+ \(spec f80d358, 2026-11-22\)\n$/);
   assert.equal(stderr, '');
 });
 
@@ -108,9 +108,9 @@ test('an endpoint --help shows how to call it', async () => {
   assert.match((await dfs(['--help'])).stdout, /^ {2}--params <json> {9}query parameters: /m);
 });
 
-test('every spec path (565) has a command whose --help exits 0 and shows its call line', async () => {
+test('every spec path (564) has a command whose --help exits 0 and shows its call line', async () => {
   const endpoints = openCatalog().endpoints;
-  assert.equal(endpoints.length, 565);
+  assert.equal(endpoints.length, 564);
   for (const ep of endpoints) {
     const words = ep.words.map((w) => (w.startsWith('<') ? 'x1' : w));
     const r = await dfs([...words, '--help']);

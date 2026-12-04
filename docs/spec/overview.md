@@ -47,7 +47,7 @@ Paid DataForSEO calls are charged per call from a prepaid balance, with no subsc
 
 `dfs` is a CLI generated from the official DataForSEO OpenAPI **Spec** (G:66). It is a **Peer CLI** of gapi, fbg and bwt (G:15; 12:15). gapi is the closest model because it is the only spec-driven peer (12:16).
 
-- Every one of the 565 spec paths becomes a command. The command words are the path words (28:112; r28:81).
+- Every one of the 564 spec paths becomes a command. The command words are the path words (28:112; r28:81).
 - dfs validates the body against the spec and its known limits before any network call (34:161).
 - A three-layer **Cost guard** blocks overspend before sending (31:97–105).
 - dfs saves every full response in a local SQLite + FTS5 **Store** before it prints (28:134; 13:13). Nothing paid is lost. The same paid request within 12 h is reused at $0 (31:117).

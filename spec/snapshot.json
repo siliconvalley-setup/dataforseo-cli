@@ -1,6 +1,6 @@
 {
-  "sha": "8f328672ebeee868fa804714e2a486a2a49c6e52",
-  "date": "2026-11-13T16:44:16Z",
+  "sha": "f80d358027ae9a427b6c16c31d23e1ac1d6d1956",
+  "date": "2026-11-22T16:36:42Z",
   "spec": {
     "openapi": "3.0.1",
     "info": {
@@ -40,9 +40,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:16:03 +00:00",
+                      "datetime_to": "2026-11-21 16:16:03 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -380,19 +382,6 @@
                       "language_code": "en",
                       "location_code": 2840,
                       "keyword": "albert einstein"
-                    },
-                    {
-                      "language_name": "English",
-                      "location_name": "United States",
-                      "keyword": "albert einstein",
-                      "priority": 2,
-                      "tag": "some_string_123",
-                      "pingback_url": "https://your-server.com/pingscript?id=$id&tag=$tag"
-                    },
-                    {
-                      "url": "https://www.google.co.uk/search?q=albert%20einstein&hl=en&gl=GB&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
-                      "postback_data": "html",
-                      "postback_url": "https://your-server.com/postbackscript"
                     }
                   ]
                 }
@@ -2611,13 +2600,6 @@
                       "language_code": "en",
                       "location_code": 2840,
                       "keyword": ".net developer"
-                    },
-                    {
-                      "language_name": "English",
-                      "location_name": "United States",
-                      "keyword": ".net developer",
-                      "tag": "some_string_123",
-                      "pingback_url": "https://your-server.com/pingscript?id=$id&tag=$tag"
                     }
                   ]
                 }
@@ -4751,38 +4733,6 @@
                     "oneOf": [
                       {
                         "$ref": "#/components/schemas/SerpYoutubeOrganicTasksReadyResponseInfo"
-                      }
-                    ],
-                    "nullable": true
-                  }
-                }
-              }
-            }
-          },
-          "security": [
-            {
-              "basicAuth": []
-            }
-          ]
-        }
-      },
-      "/v3/serp/youtube/organic/tasks_fixed": {
-        "get": {
-          "tags": [
-            "Serp"
-          ],
-          "description": "‌\nThe ‘Tasks Fixed’ endpoint is designed to provide you with the list of re-parsed tasks, which haven’t been collected yet. If you use the Standard method without specifying the postback_url, you can receive the list of id for all completed re-parsed tasks using this endpoint. Then, you can re-collect the fixed results using the ‘Task GET’ endpoint.",
-          "operationId": "YoutubeOrganicTasksFixed",
-          "responses": {
-            "200": {
-              "description": "Successful operation",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "object",
-                    "oneOf": [
-                      {
-                        "$ref": "#/components/schemas/SerpYoutubeOrganicTasksFixedResponseInfo"
                       }
                     ],
                     "nullable": true
@@ -7936,9 +7886,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:18:23 +00:00",
+                      "datetime_to": "2026-11-21 16:18:23 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -8026,7 +7978,8 @@
                   },
                   "example": [
                     {
-                      "limit": 10
+                      "limit": 10,
+                      "offset": 0
                     }
                   ]
                 }
@@ -8799,8 +8752,8 @@
                         "13418",
                         "11494"
                       ],
-                      "first_date": "2021-06-01",
-                      "second_date": "2021-10-01",
+                      "first_date": "2026-08-22",
+                      "second_date": "2026-10-22",
                       "limit": 3
                     }
                   ]
@@ -9357,11 +9310,10 @@
                   "example": [
                     {
                       "keyword": "albert einstein",
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
                       "location_code": 2840,
                       "language_code": "en",
-                      "limit": 10
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22"
                     }
                   ]
                 }
@@ -9419,8 +9371,8 @@
                       "target": "dataforseo.com",
                       "location_code": 2840,
                       "language_code": "en",
-                      "date_from": "2021-01-01",
-                      "date_to": "2021-03-29"
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22"
                     }
                   ]
                 }
@@ -9670,8 +9622,8 @@
                       ],
                       "location_code": 2840,
                       "language_code": "en",
-                      "date_from": "2021-01-01",
-                      "date_to": "2021-03-29",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "item_types": [
                         "organic",
                         "paid"
@@ -10679,9 +10631,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:20:14 +00:00",
+                      "datetime_to": "2026-11-21 16:20:14 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -11071,8 +11025,8 @@
                   "example": [
                     {
                       "technology": "jQuery",
-                      "date_from": "2022-10-31",
-                      "date_to": "2023-06-01"
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22"
                     }
                   ]
                 }
@@ -11415,9 +11369,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:20:19 +00:00",
+                      "datetime_to": "2026-11-21 16:20:19 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -11812,7 +11768,7 @@
                         "cheap laptops for sale",
                         "purchase laptop"
                       ],
-                      "date_from": "2021-08-01",
+                      "date_from": "2026-08-22",
                       "search_partners": true
                     }
                   ]
@@ -12588,8 +12544,8 @@
                   },
                   "example": [
                     {
-                      "date_from": "2019-01-01",
-                      "date_to": "2020-01-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "type": "youtube",
                       "category_code": 3,
                       "keywords": [
@@ -12727,8 +12683,8 @@
                   "example": [
                     {
                       "location_name": "United States",
-                      "date_from": "2019-01-01",
-                      "date_to": "2020-01-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "type": "youtube",
                       "category_code": 3,
                       "keywords": [
@@ -12928,8 +12884,8 @@
                         "rugby",
                         "cricket"
                       ],
-                      "date_from": "2023-01-01",
-                      "date_to": "2024-01-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "type": "web",
                       "location_name": "United States"
                     }
@@ -12990,8 +12946,8 @@
                         "rugby",
                         "cricket"
                       ],
-                      "date_from": "2023-01-01",
-                      "date_to": "2024-01-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "type": "web",
                       "location_name": "United States"
                     }
@@ -13052,8 +13008,8 @@
                         "rugby",
                         "cricket"
                       ],
-                      "date_from": "2023-01-01",
-                      "date_to": "2024-01-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "type": "web",
                       "location_name": "United States"
                     }
@@ -14715,9 +14671,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:20:40 +00:00",
+                      "datetime_to": "2026-11-21 16:20:40 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -14773,7 +14731,8 @@
                   },
                   "example": [
                     {
-                      "limit": 10
+                      "limit": 10,
+                      "offset": 0
                     }
                   ]
                 }
@@ -14956,8 +14915,8 @@
                   "example": [
                     {
                       "target": "cnn.com",
-                      "date_from": "2020-01-01",
-                      "date_to": "2021-01-01"
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22"
                     }
                   ]
                 }
@@ -15617,8 +15576,8 @@
                   "example": [
                     {
                       "target": "dataforseo.com",
-                      "date_from": "2021-12-01",
-                      "date_to": "2022-02-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "group_range": "month"
                     }
                   ]
@@ -15675,8 +15634,8 @@
                   "example": [
                     {
                       "target": "dataforseo.com",
-                      "date_from": "2021-12-01",
-                      "date_to": "2022-02-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "group_range": "month"
                     }
                   ]
@@ -16008,7 +15967,7 @@
                         "https://stackoverflow.com/",
                         "www.trustpilot.com"
                       ],
-                      "date_from": "2026-10-14 16:19:26"
+                      "date_from": "2026-08-22"
                     }
                   ]
                 }
@@ -16075,7 +16034,7 @@
                         "https://stackoverflow.com/",
                         "www.trustpilot.com"
                       ],
-                      "datetime_from": "2026-19-14"
+                      "date_from": "2026-08-22"
                     }
                   ]
                 }
@@ -19048,8 +19007,8 @@
                         }
                       ],
                       "platform": "google",
-                      "date_from": "2025-08-01",
-                      "date_to": "2025-12-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "group_range": "month"
                     }
                   ]
@@ -19120,8 +19079,8 @@
                         }
                       ],
                       "platform": "google",
-                      "date_from": "2025-08-01",
-                      "date_to": "2025-12-01",
+                      "date_from": "2026-08-22",
+                      "date_to": "2026-10-22",
                       "group_range": "month"
                     }
                   ]
@@ -19177,9 +19136,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:21:18 +00:00",
+                      "datetime_to": "2026-11-21 16:21:18 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -19293,9 +19254,6 @@
                   "example": [
                     {
                       "id": "08121600-1535-0216-0000-37b4c7a34453"
-                    },
-                    {
-                      "id": "08121600-1535-0216-0000-d6a5000b6897"
                     }
                   ]
                 }
@@ -20836,9 +20794,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:24:50 +00:00",
+                      "datetime_to": "2026-11-21 16:24:50 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -21276,7 +21236,7 @@
                     {
                       "keyword": "logitech",
                       "search_mode": "as_is",
-                      "date_from": "2022-09-01",
+                      "date_from": "2026-08-22",
                       "date_group": "month"
                     }
                   ]
@@ -21334,7 +21294,7 @@
                     {
                       "category_code": 10994,
                       "search_mode": "as_is",
-                      "date_from": "2022-09-01",
+                      "date_from": "2026-08-22",
                       "date_group": "month"
                     }
                   ]
@@ -21390,9 +21350,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:24:56 +00:00",
+                      "datetime_to": "2026-11-21 16:24:56 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -22823,7 +22785,7 @@
                   },
                   "example": [
                     {
-                      "language_code": "en",
+                      "language_code": "en_US",
                       "location_code": 2840,
                       "asin": "B085RFFC9Q"
                     }
@@ -23114,9 +23076,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:25:10 +00:00",
+                      "datetime_to": "2026-11-21 16:25:10 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -23172,7 +23136,8 @@
                   },
                   "example": [
                     {
-                      "limit": 10
+                      "limit": 10,
+                      "offset": 0
                     }
                   ]
                 }
@@ -24144,18 +24109,13 @@
                     {
                       "title": "vpn",
                       "description": "vpn",
-                      "categories": [
-                        "Tools"
-                      ],
                       "order_by": [
-                        "item.installs_count,asc"
+                        "item.rating.value,desc"
                       ],
                       "filters": [
-                        [
-                          "item.rating.value",
-                          ">",
-                          4.5
-                        ]
+                        "item.rating.value",
+                        ">",
+                        4.5
                       ],
                       "limit": 10
                     }
@@ -24877,18 +24837,13 @@
                     {
                       "title": "vpn",
                       "description": "vpn",
-                      "categories": [
-                        "Utilities"
-                      ],
                       "order_by": [
                         "item.rating.value,desc"
                       ],
                       "filters": [
-                        [
-                          "item.rating.value",
-                          ">",
-                          4.5
-                        ]
+                        "item.rating.value",
+                        ">",
+                        4.5
                       ],
                       "limit": 10
                     }
@@ -24945,9 +24900,11 @@
                   },
                   "example": [
                     {
-                      "datetime_from": "2026-10-24 16:19:26",
-                      "datetime_to": "2026-11-03 16:19:26",
+                      "datetime_from": "2026-11-19 16:25:20 +00:00",
+                      "datetime_to": "2026-11-21 16:25:20 +00:00",
                       "limit": 10,
+                      "offset": 0,
+                      "sort": "desc",
                       "include_metadata": true
                     }
                   ]
@@ -25003,7 +24960,8 @@
                   },
                   "example": [
                     {
-                      "limit": 10
+                      "limit": 10,
+                      "offset": 0
                     }
                   ]
                 }
@@ -25761,8 +25719,8 @@
                       "language_code": "en",
                       "location_name": "New York,New York,United States",
                       "keyword": "cheap hotel",
-                      "check_in": "2023-06-01",
-                      "check_out": "2023-06-30",
+                      "check_in": "2026-12-22",
+                      "check_out": "2026-12-23",
                       "currency": "USD",
                       "adults": 2,
                       "children": [
@@ -25904,15 +25862,14 @@
                       "language_code": "en",
                       "location_name": "New York,New York,United States",
                       "keyword": "cheap hotel",
-                      "check_in": "2023-06-01",
-                      "check_out": "2023-06-30",
+                      "check_in": "2026-12-22",
+                      "check_out": "2026-12-23",
                       "currency": "USD",
                       "adults": 2,
                       "children": [
                         "14"
                       ],
                       "sort_by": "highest_rating",
-                      "priority": 2,
                       "tag": "example"
                     }
                   ]
@@ -28402,10 +28359,10 @@
           "discriminator": {
             "propertyName": "type",
             "mapping": {
-              "paid": "#/components/schemas/DataLabsPaidSerpElementItem",
               "organic": "#/components/schemas/DataLabsOrganicSerpElementItem",
-              "local_pack": "#/components/schemas/DataLabsLocalPackSerpElementItem",
               "featured_snippet": "#/components/schemas/DataLabsFeaturedSnippetSerpElementItem",
+              "local_pack": "#/components/schemas/DataLabsLocalPackSerpElementItem",
+              "paid": "#/components/schemas/DataLabsPaidSerpElementItem",
               "answer_box": "#/components/schemas/DataLabsAnswerBoxSerpElementItem",
               "carousel": "#/components/schemas/DataLabsCarouselSerpElementItem",
               "multi_carousel": "#/components/schemas/DataLabsMultiCarouselSerpElementItem",
@@ -28758,6 +28715,16 @@
               "description": "<em>name of the seller</em><br>the name of the company that placed a corresponding product on Google Shopping",
               "nullable": true
             },
+            "rating": {
+              "type": "object",
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/RatingElement"
+                }
+              ],
+              "description": "<em>shop rating</em><br>the shop popularity rate based on product reviews",
+              "nullable": true
+            },
             "shop_ad_aclk": {
               "type": "string",
               "description": "<em>unique ad click referral parameter</em><br>using this parameter you can get a URL of the advertisement in <a href=\"/v3/merchant/google/sellers/ad_url/\">Google Shopping Sellers Ad URL</a>",
@@ -28819,7 +28786,7 @@
           "properties": {
             "resource_type": {
               "type": "string",
-              "description": "<em>type of the returned resource = <strong>'html'</strong></em>",
+              "description": "type of element",
               "nullable": true
             },
             "status_code": {
@@ -29488,6 +29455,16 @@
             "text": {
               "type": "string",
               "description": "the content of response",
+              "nullable": true
+            },
+            "language": {
+              "type": "string",
+              "description": "language of the response",
+              "nullable": true
+            },
+            "response_id": {
+              "type": "string",
+              "description": "ID of the response",
               "nullable": true
             },
             "timestamp": {
@@ -31126,9 +31103,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:16:03 +00:00",
+              "datetime_to": "2026-11-21 16:16:03 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -31900,6 +31879,11 @@
               "description": "<p><em>load asynchronous ai overview</em><p>optional field<p>set to <code>true</code> to obtain <code>ai_overview</code> items is SERPs even if they are loaded asynchronously;<p>if set to <code>false</code>, you will only obtain <code>ai_overview</code> items from cache;<p>default value: <code>false</code><p><strong>Note:</strong> you will be charged extra $0.0006 for using this parameter;<p>if the element is absent or contains <code>\"asynchronous_ai_overview\": false</code>, all extra charges will be returned to your account balance</p>",
               "nullable": true
             },
+            "resolve_poisoned_results": {
+              "type": "boolean",
+              "description": "<em>resolve poisoned SERP results</em><br>optional field<br>set to `true` to detect and resolve poisoned SERPs;<br>restored organic results are marked with the `from_web` value in the `checks` array;<br>default value: `false`;<br><strong>Note:</strong> if set to `true`, the cost of the task is increased by the price of one SERP page;<br>the cost can be calculated on the <a href=\"https://dataforseo.com/pricing/serp/google-organic-serp-api\" target=\"_blank\" rel=\"noopener\">Pricing</a> page;<br><strong>Note#2:</strong> this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields",
+              "nullable": true
+            },
             "pingback_url": {
               "type": "string",
               "description": "<p><em>notification URL of a completed task</em><p>optional field<p>when a task is completed we will notify you by GET request sent to the URL you have specified<p>you can use the ‘$id’ string as a <code>$id</code> variable and ‘$tag’ as urlencoded <code>$tag</code> variable. We will set the necessary values before sending the request.<p>example:<p><code>http://your-server.com/pingscript?id=$id</code><p><code>http://your-server.com/pingscript?id=$id&amp;tag=$tag</code><p><strong>Note:</strong> special characters in <code>pingback_url</code> will be urlencoded;<p>i.a., the <code>#</code> character will be encoded into <code>%23</code></p><br><p>learn more on our <a href=\"https://dataforseo.com/help-center/pingbacks-postbacks-with-dataforseo-api\" target=\"_blank\" rel=\"noopener noreferrer\">Help Center</a></p>",
@@ -32016,19 +32000,6 @@
               "language_code": "en",
               "location_code": 2840,
               "keyword": "albert einstein"
-            },
-            {
-              "language_name": "English",
-              "location_name": "United States",
-              "keyword": "albert einstein",
-              "priority": 2,
-              "tag": "some_string_123",
-              "pingback_url": "https://your-server.com/pingscript?id=$id&tag=$tag"
-            },
-            {
-              "url": "https://www.google.co.uk/search?q=albert%20einstein&hl=en&gl=GB&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
-              "postback_data": "html",
-              "postback_url": "https://your-server.com/postbackscript"
             }
           ]
         },
@@ -32445,7 +32416,7 @@
                     "description": "<em>indicates whether the element contains an <code class=\"prettyprint\">image</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
                     "nullable": true
                   },
-                  "description": "<em>properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
+                  "description": "<em>properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code>, <code>from_web</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
                   "nullable": true
                 },
                 "images": {
@@ -32624,7 +32595,7 @@
                     "description": "<em>indicates whether the element contains an <code class=\"prettyprint\">image</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
                     "nullable": true
                   },
-                  "description": "<em>properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
+                  "description": "<em>properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code>, <code>from_web</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
                   "nullable": true
                 },
                 "pre_snippet": {
@@ -38906,6 +38877,11 @@
               "description": "<p><em>resolve goto redirect URLs</em><p>optional field<p>set to <code>true</code> to resolve goto redirect URLs in SERPs<p>default value: <code>false</code><p><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds",
               "nullable": true
             },
+            "resolve_poisoned_results": {
+              "type": "boolean",
+              "description": "<em>resolve poisoned SERP results</em><br>optional field<br>set to `true` to detect and resolve poisoned SERPs;<br>default value: `false`;<br><strong>Note:</strong> if set to `true`, the cost of the task is increased by the price of one SERP page;<br>the cost can be calculated on the <a href=\"https://dataforseo.com/pricing/serp/google-organic-serp-api\" target=\"_blank\" rel=\"noopener\">Pricing</a> page;<br><strong>Note#2:</strong> this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields",
+              "nullable": true
+            },
             "device": {
               "type": "string",
               "description": "<p><em>device type</em><p>optional field<p>return results for a specific device type<p>can take the values:<code>desktop</code>, <code>mobile</code><p>default value: <code>desktop</code></p>",
@@ -39151,6 +39127,11 @@
             "resolve_goto_urls": {
               "type": "boolean",
               "description": "<p><em>resolve goto redirect URLs</em><p>optional field<p>set to <code>true</code> to resolve goto redirect URLs in SERPs<p>default value: <code>false</code><p><strong>Note:</strong> this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds",
+              "nullable": true
+            },
+            "resolve_poisoned_results": {
+              "type": "boolean",
+              "description": "<em>resolve poisoned SERP results</em><br>optional field<br>set to `true` to detect and resolve poisoned SERPs;<br>restored organic results are marked with the `from_web` value in the `checks` array;<br>default value: `false`;<br><strong>Note:</strong> if set to `true`, the cost of the task is increased by the price of one SERP page;<br>the cost can be calculated on the <a href=\"https://dataforseo.com/pricing/serp/google-organic-serp-api\" target=\"_blank\" rel=\"noopener\">Pricing</a> page;<br><strong>Note#2:</strong> this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields",
               "nullable": true
             },
             "device": {
@@ -39444,6 +39425,11 @@
             "load_async_ai_overview": {
               "type": "boolean",
               "description": "<p><em>load asynchronous ai overview</em><p>optional field<p>set to <code>true</code> to obtain <code>ai_overview</code> items is SERPs even if they are loaded asynchronously;<p>if set to <code>false</code>, you will only obtain <code>ai_overview</code> items from cache;<p>default value: <code>false</code><p><strong>Note</strong> your account will be billed $0.002 extra for each request;<p>if the element is absent or contains <code>\"asynchronous_ai_overview\": false</code>, all extra charges will be returned to your account balance</p>",
+              "nullable": true
+            },
+            "resolve_poisoned_results": {
+              "type": "boolean",
+              "description": "<em>resolve poisoned SERP results</em><br>optional field<br>set to `true` to detect and resolve poisoned SERPs;<br>default value: `false`;<br><strong>Note:</strong> if set to `true`, the cost of the task is increased by the price of one SERP page;<br>the cost can be calculated on the <a href=\"https://dataforseo.com/pricing/serp/google-organic-serp-api\" target=\"_blank\" rel=\"noopener\">Pricing</a> page;<br><strong>Note#2:</strong> this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields",
               "nullable": true
             },
             "location_name": {
@@ -46400,13 +46386,6 @@
               "language_code": "en",
               "location_code": 2840,
               "keyword": ".net developer"
-            },
-            {
-              "language_name": "English",
-              "location_name": "United States",
-              "keyword": ".net developer",
-              "tag": "some_string_123",
-              "pingback_url": "https://your-server.com/pingscript?id=$id&tag=$tag"
             }
           ]
         },
@@ -54795,105 +54774,6 @@
                     "oneOf": [
                       {
                         "$ref": "#/components/schemas/SerpYoutubeOrganicTasksReadyTaskInfo"
-                      }
-                    ],
-                    "nullable": true
-                  },
-                  "description": "<em>array of tasks</em>",
-                  "nullable": true
-                }
-              }
-            }
-          ]
-        },
-        "SerpYoutubeOrganicTasksFixedResultInfo": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string",
-              "description": "<em>task identifier of the completed task</em><br><strong>unique task identifier in our system in the <a href=\"https://en.wikipedia.org/wiki/Universally_unique_identifier\">UUID</a> format</strong>",
-              "nullable": true
-            },
-            "se": {
-              "type": "string",
-              "description": "<em>search engine specified when setting the task</em>",
-              "nullable": true
-            },
-            "se_type": {
-              "type": "string",
-              "description": "<em>type of search engine</em><br>can take the following values: <code>{{low_se_type_under}}</code>",
-              "nullable": true
-            },
-            "date_fixed": {
-              "type": "string",
-              "description": "<em>date when the task was fixed (in the UTC format)</em>",
-              "nullable": true
-            },
-            "tag": {
-              "type": "string",
-              "description": "<em>user-defined task identifier</em>",
-              "nullable": true
-            },
-            "endpoint_regular": {
-              "type": "string",
-              "description": "<em>URL for collecting the results of the SERP Regular task</em><br>if SERP Regular is not supported in the specified endpoint, the value will be <code>null</code>",
-              "nullable": true
-            },
-            "endpoint_advanced": {
-              "type": "string",
-              "description": "<em>URL for collecting the results of the SERP Advanced task</em><br>if SERP Advanced is not supported in the specified endpoint, the value will be <code>null</code>",
-              "nullable": true
-            },
-            "endpoint_html": {
-              "type": "string",
-              "description": "<em>URL for collecting the results of the SERP HTML task</em><br>if SERP HTML is not supported in the specified endpoint, the value will be <code>null</code>",
-              "nullable": true
-            }
-          }
-        },
-        "SerpYoutubeOrganicTasksFixedTaskInfo": {
-          "type": "object",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/BaseResponseTaskInfo"
-            },
-            {
-              "type": "object",
-              "properties": {
-                "result": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "oneOf": [
-                      {
-                        "$ref": "#/components/schemas/SerpYoutubeOrganicTasksFixedResultInfo"
-                      }
-                    ],
-                    "nullable": true
-                  },
-                  "description": "<em>array of results</em>",
-                  "nullable": true
-                }
-              }
-            }
-          ]
-        },
-        "SerpYoutubeOrganicTasksFixedResponseInfo": {
-          "type": "object",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/BaseResponseInfo"
-            },
-            {
-              "type": "object",
-              "properties": {
-                "tasks": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "oneOf": [
-                      {
-                        "$ref": "#/components/schemas/SerpYoutubeOrganicTasksFixedTaskInfo"
                       }
                     ],
                     "nullable": true
@@ -66110,9 +65990,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:18:23 +00:00",
+              "datetime_to": "2026-11-21 16:18:23 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -66345,7 +66227,8 @@
           },
           "example": [
             {
-              "limit": 10
+              "limit": 10,
+              "offset": 0
             }
           ]
         },
@@ -69522,8 +69405,8 @@
                 "13418",
                 "11494"
               ],
-              "first_date": "2021-06-01",
-              "second_date": "2021-10-01",
+              "first_date": "2026-08-22",
+              "second_date": "2026-10-22",
               "limit": 3
             }
           ]
@@ -70080,7 +69963,7 @@
             }
           }
         },
-        "DataLabsPaidSerpElementItem": {
+        "DataLabsOrganicSerpElementItem": {
           "type": "object",
           "allOf": [
             {
@@ -70095,19 +69978,19 @@
             {
               "type": "object",
               "properties": {
-                "title": {
-                  "type": "string",
-                  "description": "<em>title of the result in SERP</em>",
-                  "nullable": true
-                },
                 "domain": {
                   "type": "string",
                   "description": "<em>subdomain in SERP</em>",
                   "nullable": true
                 },
-                "description": {
+                "title": {
                   "type": "string",
-                  "description": "<em>description of the results element in SERP</em>",
+                  "description": "<em>title of the result in SERP</em>",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "description": "<em> relevant URL in SERP</em>",
                   "nullable": true
                 },
                 "breadcrumb": {
@@ -70115,9 +69998,29 @@
                   "description": "<em>breadcrumb in SERP</em>",
                   "nullable": true
                 },
-                "url": {
+                "website_name": {
                   "type": "string",
-                  "description": "<em> relevant URL in SERP</em>",
+                  "description": "<em>relevant website name in SERP</em>",
+                  "nullable": true
+                },
+                "is_image": {
+                  "type": "boolean",
+                  "description": "<em>indicates whether the element contains an <code class=\"prettyprint\">image</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
+                  "nullable": true
+                },
+                "is_video": {
+                  "type": "boolean",
+                  "description": "<em>indicates whether the element contains a <code class=\"prettyprint\">video</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
+                  "nullable": true
+                },
+                "is_featured_snippet": {
+                  "type": "boolean",
+                  "description": "<em>indicates whether the element is a <code class=\"prettyprint\">featured_snippet</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
+                  "nullable": true
+                },
+                "is_malicious": {
+                  "type": "boolean",
+                  "description": "<em>indicates whether the element is marked as malicious</em><br><strong>Note:</strong> this check no longer appears in SERP",
                   "nullable": true
                 },
                 "checks": {
@@ -70129,6 +70032,36 @@
                   "description": "<em>array of properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
                   "nullable": true
                 },
+                "description": {
+                  "type": "string",
+                  "description": "<em>description of the results element in SERP</em>",
+                  "nullable": true
+                },
+                "pre_snippet": {
+                  "type": "string",
+                  "description": "<em>includes additional information appended before the result description in SERP</em>",
+                  "nullable": true
+                },
+                "extended_snippet": {
+                  "type": "string",
+                  "description": "<em>includes additional information appended after the result description in SERP</em>",
+                  "nullable": true
+                },
+                "amp_version": {
+                  "type": "boolean",
+                  "description": "<em>Accelerated Mobile Pages</em><br>indicates whether an item has the Accelerated Mobile Page (AMP) version<br><strong>Note:</strong> this check no longer appears in SERP",
+                  "nullable": true
+                },
+                "rating": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RatingInfo"
+                    }
+                  ],
+                  "description": "<em>the item's rating </em><br>            the popularity rate based on reviews and displayed in SERP",
+                  "nullable": true
+                },
                 "highlighted": {
                   "type": "array",
                   "items": {
@@ -70138,36 +70071,30 @@
                   "description": "<em>words highlighted in bold within the results <code>description</code></em>",
                   "nullable": true
                 },
-                "extra": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "nullable": true
-                },
-                "description_rows": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "description": "<em>extended description</em><br>            if there is none, equals <code>null</code>",
-                  "nullable": true
-                },
                 "links": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "oneOf": [
                       {
-                        "$ref": "#/components/schemas/AdLinkElement"
+                        "$ref": "#/components/schemas/LinkElement"
                       }
                     ],
                     "nullable": true
                   },
                   "description": "<em>sitelinks</em><br>            the links shown below some of Google's search results<br>            if there are none, equals <code>null</code>",
                   "nullable": true
+                },
+                "about_this_result": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/AboutThisResultElement"
+                    }
+                  ],
+                  "description": "<em>contains information from the 'About this result' panel</em><br>            <a href=\"https://blog.google/products/search/learn-more-and-get-more-from-search/\">'About this result' panel</a> provides additional context about why Google returned this result for the given query;<br>            this feature appears after clicking on the three dots next to most results",
+                  "nullable": true,
+                  "deprecated": true
                 },
                 "main_domain": {
                   "type": "string",
@@ -70338,7 +70265,7 @@
             }
           }
         },
-        "DataLabsOrganicSerpElementItem": {
+        "DataLabsFeaturedSnippetSerpElementItem": {
           "type": "object",
           "allOf": [
             {
@@ -70363,48 +70290,9 @@
                   "description": "<em>title of the result in SERP</em>",
                   "nullable": true
                 },
-                "url": {
+                "featured_title": {
                   "type": "string",
-                  "description": "<em> relevant URL in SERP</em>",
-                  "nullable": true
-                },
-                "breadcrumb": {
-                  "type": "string",
-                  "description": "<em>breadcrumb in SERP</em>",
-                  "nullable": true
-                },
-                "website_name": {
-                  "type": "string",
-                  "description": "<em>relevant website name in SERP</em>",
-                  "nullable": true
-                },
-                "is_image": {
-                  "type": "boolean",
-                  "description": "<em>indicates whether the element contains an <code class=\"prettyprint\">image</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
-                  "nullable": true
-                },
-                "is_video": {
-                  "type": "boolean",
-                  "description": "<em>indicates whether the element contains a <code class=\"prettyprint\">video</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
-                  "nullable": true
-                },
-                "is_featured_snippet": {
-                  "type": "boolean",
-                  "description": "<em>indicates whether the element is a <code class=\"prettyprint\">featured_snippet</code></em><br><strong>Note:</strong> this check no longer appears in SERP",
-                  "nullable": true
-                },
-                "is_malicious": {
-                  "type": "boolean",
-                  "description": "<em>indicates whether the element is marked as malicious</em><br><strong>Note:</strong> this check no longer appears in SERP",
-                  "nullable": true
-                },
-                "checks": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "description": "<em>array of properties detected for the SERP element</em><br>lists the properties that are true for this element<br>each value in the array represents a detected property <br>example:<br>if <code>is_image</code> is present in the array, the element contains an image<br>possible values in the array:<br><code>is_image</code>, <code>is_video</code>, <code>is_featured_snippet</code>, <code>amp_version</code>, <code>is_malicious</code>, <code>is_web_story</code>, <code>is_highly_cited</code><br>equals <code>null</code> if none of the properties are detected for the element<br>learn more about the <code>checks</code> array in <a href=\"https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api\" target=\"_blank\">this Help Center article</a>",
+                  "description": "<em>the title of the featured snippets source page</em>",
                   "nullable": true
                 },
                 "description": {
@@ -70412,19 +70300,143 @@
                   "description": "<em>description of the results element in SERP</em>",
                   "nullable": true
                 },
-                "pre_snippet": {
+                "url": {
                   "type": "string",
-                  "description": "<em>includes additional information appended before the result description in SERP</em>",
+                  "description": "<em> relevant URL in SERP</em>",
                   "nullable": true
                 },
-                "extended_snippet": {
-                  "type": "string",
-                  "description": "<em>includes additional information appended after the result description in SERP</em>",
+                "table": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Table"
+                    }
+                  ],
+                  "description": "<em>results table</em><br>            if there are none, equals <code>null</code>",
                   "nullable": true
                 },
-                "amp_version": {
+                "main_domain": {
+                  "type": "string",
+                  "description": "<em>primary domain name in SERP</em>",
+                  "nullable": true
+                },
+                "relative_url": {
+                  "type": "string",
+                  "description": "<em>URL in SERP that does not specify the HTTPs protocol and domain name</em>",
+                  "nullable": true
+                },
+                "etv": {
+                  "type": "number",
+                  "description": "<em>estimated traffic volume</em><br>            estimated organic monthly traffic to the domain or webpage;<br>            calculated as the product of CTR (click-through-rate) and search volume values of all keywords the domain or webpage rank for;<br>            learn more about how the metric is calculated in <a href=\"https://dataforseo.com/help-center/how-is-etv-calculated\" rel=\"noopener noreferrer\" target=\"_blank\">this help center article</a>",
+                  "nullable": true
+                },
+                "estimated_paid_traffic_cost": {
+                  "type": "number",
+                  "description": "<em>estimated cost of converting organic search traffic into paid</em><br>            represents the estimated monthly cost of running ads for all keywords that a domain or webpage ranks for;<br>            the metric is calculated as the product of organic <code>etv</code> and paid <code>cpc</code> values and indicates the cost of driving the estimated volume of monthly organic traffic through PPC advertising in Google Search;<br>            learn more about how the metric is calculated in <a href=\"https://dataforseo.com/help-center/how-is-traffic-cost-calculated\" rel=\"noopener noreferrer\" target=\"_blank\">this help center article</a>",
+                  "nullable": true
+                },
+                "clickstream_etv": {
+                  "type": "number",
+                  "description": "<em>estimated traffic volume based on clickstream data</em><br>            calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain or webpage ranks for;<br>            to retrieve results for this field, the parameter <code>include_clickstream_data</code> must be set to <code>true</code>;<br>            learn more about how the metric is calculated in this <a href=\"https://dataforseo.com/help-center/whats-clickstream-estimated-traffic-volume-and-how-is-it-calculated\" rel=\"noopener noreferrer\" target=\"_blank\">help center article</a>",
+                  "format": "double",
+                  "nullable": true
+                },
+                "rank_changes": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RankChanges"
+                    }
+                  ],
+                  "properties": {
+                    "previous_rank_absolute": {
+                      "type": "number",
+                      "description": "previous absolute rank in SERP\nindicates previous rank of the element in Google SERP;\nif this element is new, the value will be null",
+                      "nullable": true
+                    },
+                    "is_new": {
+                      "type": "boolean",
+                      "description": "element was previously present in SERP\nif the value is true, previously collected SERP didn’t contain this element"
+                    },
+                    "is_up": {
+                      "type": "boolean",
+                      "description": "rank of this element went up\nif the value is true, position of the element in SERP is higher compared to the previous check"
+                    },
+                    "is_down": {
+                      "type": "boolean",
+                      "description": "rank of this element went down\nif the value is true, position of the element in SERP is lower compared to the previous check"
+                    }
+                  },
+                  "description": "<em>changes in rankings</em><br>            contains information about the ranking changes of the SERP element since the <code>previous_updated_time</code>",
+                  "nullable": true
+                },
+                "backlinks_info": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/BacklinksInfo"
+                    }
+                  ],
+                  "description": "<em>backlinks information for the relevant page URL</em>",
+                  "nullable": true
+                },
+                "rank_info": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RankInfo"
+                    }
+                  ],
+                  "description": "<em>page and domain rank information</em>",
+                  "nullable": true
+                }
+              }
+            }
+          ]
+        },
+        "DataLabsLocalPackSerpElementItem": {
+          "type": "object",
+          "allOf": [
+            {
+              "type": "object",
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BaseDataforseoLabsApiElementItem"
+                }
+              ],
+              "nullable": true
+            },
+            {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "<em>title of the result in SERP</em>",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "description": "<em>description of the results element in SERP</em>",
+                  "nullable": true
+                },
+                "domain": {
+                  "type": "string",
+                  "description": "<em>subdomain in SERP</em>",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "description": "<em>phone number</em>",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "description": "<em> relevant URL in SERP</em>",
+                  "nullable": true
+                },
+                "is_paid": {
                   "type": "boolean",
-                  "description": "<em>Accelerated Mobile Pages</em><br>indicates whether an item has the Accelerated Mobile Page (AMP) version<br><strong>Note:</strong> this check no longer appears in SERP",
+                  "description": "<em>indicates whether the element is an ad</em>",
                   "nullable": true
                 },
                 "rating": {
@@ -70436,40 +70448,6 @@
                   ],
                   "description": "<em>the item's rating </em><br>            the popularity rate based on reviews and displayed in SERP",
                   "nullable": true
-                },
-                "highlighted": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "description": "<em>words highlighted in bold within the results <code>description</code></em>",
-                  "nullable": true
-                },
-                "links": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "oneOf": [
-                      {
-                        "$ref": "#/components/schemas/LinkElement"
-                      }
-                    ],
-                    "nullable": true
-                  },
-                  "description": "<em>sitelinks</em><br>            the links shown below some of Google's search results<br>            if there are none, equals <code>null</code>",
-                  "nullable": true
-                },
-                "about_this_result": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/AboutThisResultElement"
-                    }
-                  ],
-                  "description": "<em>contains information from the 'About this result' panel</em><br>            <a href=\"https://blog.google/products/search/learn-more-and-get-more-from-search/\">'About this result' panel</a> provides additional context about why Google returned this result for the given query;<br>            this feature appears after clicking on the three dots next to most results",
-                  "nullable": true,
-                  "deprecated": true
                 },
                 "main_domain": {
                   "type": "string",
@@ -71305,7 +71283,7 @@
             }
           ]
         },
-        "DataLabsLocalPackSerpElementItem": {
+        "DataLabsPaidSerpElementItem": {
           "type": "object",
           "allOf": [
             {
@@ -71325,19 +71303,19 @@
                   "description": "title of the result in SERP",
                   "nullable": true
                 },
-                "description": {
-                  "type": "string",
-                  "description": "description of the results element in SERP",
-                  "nullable": true
-                },
                 "domain": {
                   "type": "string",
                   "description": "subdomain in SERP",
                   "nullable": true
                 },
-                "phone": {
+                "description": {
                   "type": "string",
-                  "description": "phone number",
+                  "description": "description of the results element in SERP",
+                  "nullable": true
+                },
+                "breadcrumb": {
+                  "type": "string",
+                  "description": "breadcrumb in SERP",
                   "nullable": true
                 },
                 "url": {
@@ -71345,19 +71323,53 @@
                   "description": "relevant URL in SERP",
                   "nullable": true
                 },
-                "is_paid": {
-                  "type": "boolean",
-                  "description": "indicates whether the element is an ad",
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "description": "array of properties detected for the SERP elementlists the properties that are true for this elementeach value in the array represents a detected property example:if is_image is present in the array, the element contains an imagepossible values in the array:is_image, is_video, is_featured_snippet, amp_version, is_malicious, is_web_story, is_highly_citedequals null if none of the properties are detected for the elementlearn more about the checks array in this Help Center article",
                   "nullable": true
                 },
-                "rating": {
+                "highlighted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "description": "words highlighted in bold within the results description",
+                  "nullable": true
+                },
+                "extra": {
                   "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/RatingInfo"
-                    }
-                  ],
-                  "description": "the item's rating             the popularity rate based on reviews and displayed in SERP",
+                  "additionalProperties": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "nullable": true
+                },
+                "description_rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "description": "extended description            if there is none, equals null",
+                  "nullable": true
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/AdLinkElement"
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "description": "sitelinks            the links shown below some of Google's search results            if there are none, equals null",
                   "nullable": true
                 },
                 "main_domain": {
@@ -71478,135 +71490,6 @@
               "nullable": true
             }
           }
-        },
-        "DataLabsFeaturedSnippetSerpElementItem": {
-          "type": "object",
-          "allOf": [
-            {
-              "type": "object",
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/BaseDataforseoLabsApiElementItem"
-                }
-              ],
-              "nullable": true
-            },
-            {
-              "type": "object",
-              "properties": {
-                "domain": {
-                  "type": "string",
-                  "description": "subdomain in SERP",
-                  "nullable": true
-                },
-                "title": {
-                  "type": "string",
-                  "description": "title of the result in SERP",
-                  "nullable": true
-                },
-                "featured_title": {
-                  "type": "string",
-                  "description": "the title of the featured snippets source page",
-                  "nullable": true
-                },
-                "description": {
-                  "type": "string",
-                  "description": "description of the results element in SERP",
-                  "nullable": true
-                },
-                "url": {
-                  "type": "string",
-                  "description": "relevant URL in SERP",
-                  "nullable": true
-                },
-                "table": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/Table"
-                    }
-                  ],
-                  "description": "results table            if there are none, equals null",
-                  "nullable": true
-                },
-                "main_domain": {
-                  "type": "string",
-                  "description": "primary domain name in SERP",
-                  "nullable": true
-                },
-                "relative_url": {
-                  "type": "string",
-                  "description": "URL in SERP that does not specify the HTTPs protocol and domain name",
-                  "nullable": true
-                },
-                "etv": {
-                  "type": "number",
-                  "description": "estimated traffic volume            estimated organic monthly traffic to the domain            calculated as the product of CTR (click-through-rate) and search volume values of the returned keyword            learn more about how the metric is calculated in this help center article",
-                  "nullable": true
-                },
-                "estimated_paid_traffic_cost": {
-                  "type": "number",
-                  "description": "estimated cost of paid monthly search traffic            represents the estimated cost of paid monthly traffic (USD) based on etv and cpc values            learn more about how the metric is calculated in this help center article",
-                  "nullable": true
-                },
-                "clickstream_etv": {
-                  "type": "number",
-                  "description": "estimated traffic volume based on clickstream data            calculated as the product of click-through-rate and clickstream search volume values of all keywords the domain ranks for            to retrieve results for this field, the parameter include_clickstream_data must be set to true            learn more about how the metric is calculated in this help center article",
-                  "format": "double",
-                  "nullable": true
-                },
-                "rank_changes": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/RankChanges"
-                    }
-                  ],
-                  "properties": {
-                    "previous_rank_absolute": {
-                      "type": "number",
-                      "description": "previous absolute rank in SERP\nindicates previous rank of the element in Google SERP;\nif this element is new, the value will be null",
-                      "nullable": true
-                    },
-                    "is_new": {
-                      "type": "boolean",
-                      "description": "element was previously present in SERP\nif the value is true, previously collected SERP didn’t contain this element"
-                    },
-                    "is_up": {
-                      "type": "boolean",
-                      "description": "rank of this element went up\nif the value is true, position of the element in SERP is higher compared to the previous check"
-                    },
-                    "is_down": {
-                      "type": "boolean",
-                      "description": "rank of this element went down\nif the value is true, position of the element in SERP is lower compared to the previous check"
-                    }
-                  },
-                  "description": "changes in rankings            contains information about the ranking changes of the SERP element since the previous_updated_time",
-                  "nullable": true
-                },
-                "backlinks_info": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/BacklinksInfo"
-                    }
-                  ],
-                  "description": "backlinks information for the ranked website",
-                  "nullable": true
-                },
-                "rank_info": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/RankInfo"
-                    }
-                  ],
-                  "description": "page and domain rank information",
-                  "nullable": true
-                }
-              }
-            }
-          ]
         },
         "DataforseoLabsGoogleDomainIntersectionLiveResultInfo": {
           "type": "object",
@@ -72415,11 +72298,10 @@
           "example": [
             {
               "keyword": "albert einstein",
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
               "location_code": 2840,
               "language_code": "en",
-              "limit": 10
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22"
             }
           ]
         },
@@ -74365,8 +74247,8 @@
               "target": "dataforseo.com",
               "location_code": 2840,
               "language_code": "en",
-              "date_from": "2021-01-01",
-              "date_to": "2021-03-29"
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22"
             }
           ]
         },
@@ -75345,8 +75227,8 @@
               ],
               "location_code": 2840,
               "language_code": "en",
-              "date_from": "2021-01-01",
-              "date_to": "2021-03-29",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "item_types": [
                 "organic",
                 "paid"
@@ -79291,9 +79173,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:20:14 +00:00",
+              "datetime_to": "2026-11-21 16:20:14 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -80348,8 +80232,8 @@
           "example": [
             {
               "technology": "jQuery",
-              "date_from": "2022-10-31",
-              "date_to": "2023-06-01"
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22"
             }
           ]
         },
@@ -81603,9 +81487,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:20:19 +00:00",
+              "datetime_to": "2026-11-21 16:20:19 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -82592,7 +82478,7 @@
                 "cheap laptops for sale",
                 "purchase laptop"
               ],
-              "date_from": "2021-08-01",
+              "date_from": "2026-08-22",
               "search_partners": true
             }
           ]
@@ -84774,8 +84660,8 @@
           },
           "example": [
             {
-              "date_from": "2019-01-01",
-              "date_to": "2020-01-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "type": "youtube",
               "category_code": 3,
               "keywords": [
@@ -85319,8 +85205,8 @@
           "example": [
             {
               "location_name": "United States",
-              "date_from": "2019-01-01",
-              "date_to": "2020-01-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "type": "youtube",
               "category_code": 3,
               "keywords": [
@@ -85907,8 +85793,8 @@
                 "rugby",
                 "cricket"
               ],
-              "date_from": "2023-01-01",
-              "date_to": "2024-01-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "type": "web",
               "location_name": "United States"
             }
@@ -86218,8 +86104,8 @@
                 "rugby",
                 "cricket"
               ],
-              "date_from": "2023-01-01",
-              "date_to": "2024-01-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "type": "web",
               "location_name": "United States"
             }
@@ -86496,8 +86382,8 @@
                 "rugby",
                 "cricket"
               ],
-              "date_from": "2023-01-01",
-              "date_to": "2024-01-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "type": "web",
               "location_name": "United States"
             }
@@ -91035,9 +90921,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:20:40 +00:00",
+              "datetime_to": "2026-11-21 16:20:40 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -91171,7 +91059,8 @@
           },
           "example": [
             {
-              "limit": 10
+              "limit": 10,
+              "offset": 0
             }
           ]
         },
@@ -91908,8 +91797,8 @@
           "example": [
             {
               "target": "cnn.com",
-              "date_from": "2020-01-01",
-              "date_to": "2021-01-01"
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22"
             }
           ]
         },
@@ -95850,8 +95739,8 @@
           "example": [
             {
               "target": "dataforseo.com",
-              "date_from": "2021-12-01",
-              "date_to": "2022-02-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "group_range": "month"
             }
           ]
@@ -96071,8 +95960,8 @@
           "example": [
             {
               "target": "dataforseo.com",
-              "date_from": "2021-12-01",
-              "date_to": "2022-02-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "group_range": "month"
             }
           ]
@@ -96800,7 +96689,7 @@
                 "https://stackoverflow.com/",
                 "www.trustpilot.com"
               ],
-              "date_from": "2026-10-14 16:19:26"
+              "date_from": "2026-08-22"
             }
           ]
         },
@@ -96940,7 +96829,7 @@
                 "https://stackoverflow.com/",
                 "www.trustpilot.com"
               ],
-              "datetime_from": "2026-19-14"
+              "date_from": "2026-08-22"
             }
           ]
         },
@@ -104351,7 +104240,7 @@
             },
             "links_scope": {
               "type": "string",
-              "description": "<em>links source scope</em><br>optional field<br>this parameter specifies which links will be used to extract domains and aggregation data<br>possible values: <code>sources</code>, <code>search_results</code><br>default value: <code>sources</code><br><strong>Note:</strong>if you specify <code>search_results</code>, the data will be available for <code>chat_gpt</code> only",
+              "description": "<em>links source scope</em><br>optional field<br>this parameter specifies which links will be used to extract domains and aggregation data<br>possible values: <code>sources</code>, <code>search_results</code><br>default value: <code>sources</code><br><strong>Note:</strong> if you specify <code>search_results</code>, the data will be available for <code>chat_gpt</code> only",
               "nullable": true
             },
             "filters": {
@@ -104712,7 +104601,7 @@
             },
             "links_scope": {
               "type": "string",
-              "description": "<em>links source scope</em><br>optional field<br>this parameter specifies which links will be used to extract domains and aggregation data<br>possible values: <code>sources</code>, <code>search_results</code><br>default value: <code>sources</code>;<br><strong>Note:</strong>if you specify <code>search_results</code>, the data will be available for <code>chat_gpt</code> only",
+              "description": "<em>links source scope</em><br>optional field<br>this parameter specifies which links will be used to extract domains and aggregation data<br>possible values: <code>sources</code>, <code>search_results</code><br>default value: <code>sources</code>;<br><strong>Note:</strong> if you specify <code>search_results</code>, the data will be available for <code>chat_gpt</code> only",
               "nullable": true
             },
             "filters": {
@@ -107306,8 +107195,8 @@
                 }
               ],
               "platform": "google",
-              "date_from": "2025-08-01",
-              "date_to": "2025-12-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "group_range": "month"
             }
           ]
@@ -107489,8 +107378,8 @@
                 }
               ],
               "platform": "google",
-              "date_from": "2025-08-01",
-              "date_to": "2025-12-01",
+              "date_from": "2026-08-22",
+              "date_to": "2026-10-22",
               "group_range": "month"
             }
           ]
@@ -107640,9 +107529,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:21:18 +00:00",
+              "datetime_to": "2026-11-21 16:21:18 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -107902,9 +107793,6 @@
           "example": [
             {
               "id": "08121600-1535-0216-0000-37b4c7a34453"
-            },
-            {
-              "id": "08121600-1535-0216-0000-d6a5000b6897"
             }
           ]
         },
@@ -113090,7 +112978,7 @@
                 "type": "object",
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/BaseOnPageResourceItem"
+                    "$ref": "#/components/schemas/OnPageHtmlResourceItem"
                   }
                 ],
                 "nullable": true
@@ -113836,9 +113724,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:24:50 +00:00",
+              "datetime_to": "2026-11-21 16:24:50 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -115367,7 +115257,7 @@
             {
               "keyword": "logitech",
               "search_mode": "as_is",
-              "date_from": "2022-09-01",
+              "date_from": "2026-08-22",
               "date_group": "month"
             }
           ]
@@ -115608,7 +115498,7 @@
             {
               "category_code": 10994,
               "search_mode": "as_is",
-              "date_from": "2022-09-01",
+              "date_from": "2026-08-22",
               "date_group": "month"
             }
           ]
@@ -115819,9 +115709,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:24:56 +00:00",
+              "datetime_to": "2026-11-21 16:24:56 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -117808,16 +117700,6 @@
                   "description": "<em>installment details as displayed in the results</em><br>shows how the product price can be broken down into monthly payments, if applicable",
                   "nullable": true
                 },
-                "rating": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/RatingElement"
-                    }
-                  ],
-                  "description": "<em>shop rating</em><br>the shop popularity rate based on product reviews",
-                  "nullable": true
-                },
                 "product_condition": {
                   "type": "string",
                   "description": "<em>indicated condition of the product</em><br>possible values: <code>Used</code>, <code>Refurbished</code>, <code>New</code>, <code>Pre-owned</code>, <code>null</code>",
@@ -117850,19 +117732,7 @@
               "nullable": true
             },
             {
-              "type": "object",
-              "properties": {
-                "rating": {
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/RatingInfo"
-                    }
-                  ],
-                  "description": "<em>shop rating</em><br>the shop popularity rate based on product reviews",
-                  "nullable": true
-                }
-              }
+              "type": "object"
             }
           ]
         },
@@ -121723,7 +121593,7 @@
           },
           "example": [
             {
-              "language_code": "en",
+              "language_code": "en_US",
               "location_code": 2840,
               "asin": "B085RFFC9Q"
             }
@@ -122512,9 +122382,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:25:10 +00:00",
+              "datetime_to": "2026-11-21 16:25:10 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -122648,7 +122520,8 @@
           },
           "example": [
             {
-              "limit": 10
+              "limit": 10,
+              "offset": 0
             }
           ]
         },
@@ -125395,18 +125268,13 @@
             {
               "title": "vpn",
               "description": "vpn",
-              "categories": [
-                "Tools"
-              ],
               "order_by": [
-                "item.installs_count,asc"
+                "item.rating.value,desc"
               ],
               "filters": [
-                [
-                  "item.rating.value",
-                  ">",
-                  4.5
-                ]
+                "item.rating.value",
+                ">",
+                4.5
               ],
               "limit": 10
             }
@@ -127465,18 +127333,13 @@
             {
               "title": "vpn",
               "description": "vpn",
-              "categories": [
-                "Utilities"
-              ],
               "order_by": [
                 "item.rating.value,desc"
               ],
               "filters": [
-                [
-                  "item.rating.value",
-                  ">",
-                  4.5
-                ]
+                "item.rating.value",
+                ">",
+                4.5
               ],
               "limit": 10
             }
@@ -127656,9 +127519,11 @@
           },
           "example": [
             {
-              "datetime_from": "2026-10-24 16:19:26",
-              "datetime_to": "2026-11-03 16:19:26",
+              "datetime_from": "2026-11-19 16:25:20 +00:00",
+              "datetime_to": "2026-11-21 16:25:20 +00:00",
               "limit": 10,
+              "offset": 0,
+              "sort": "desc",
               "include_metadata": true
             }
           ]
@@ -127792,7 +127657,8 @@
           },
           "example": [
             {
-              "limit": 10
+              "limit": 10,
+              "offset": 0
             }
           ]
         },
@@ -130928,8 +130794,8 @@
               "language_code": "en",
               "location_name": "New York,New York,United States",
               "keyword": "cheap hotel",
-              "check_in": "2023-06-01",
-              "check_out": "2023-06-30",
+              "check_in": "2026-12-22",
+              "check_out": "2026-12-23",
               "currency": "USD",
               "adults": 2,
               "children": [
@@ -131589,15 +131455,14 @@
               "language_code": "en",
               "location_name": "New York,New York,United States",
               "keyword": "cheap hotel",
-              "check_in": "2023-06-01",
-              "check_out": "2023-06-30",
+              "check_in": "2026-12-22",
+              "check_out": "2026-12-23",
               "currency": "USD",
               "adults": 2,
               "children": [
                 "14"
               ],
               "sort_by": "highest_rating",
-              "priority": 2,
               "tag": "example"
             }
           ]
@@ -140987,7 +140852,7 @@
         "AppendixSerpPriceDataInfo": {
           "type": "object",
           "properties": {
-            "html": {
+            "regular": {
               "type": "object",
               "oneOf": [
                 {
@@ -140996,7 +140861,7 @@
               ],
               "nullable": true
             },
-            "regular": {
+            "html": {
               "type": "object",
               "oneOf": [
                 {
