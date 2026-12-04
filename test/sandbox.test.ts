@@ -84,6 +84,31 @@ test('sandbox run: examples and collects go to the sandbox; 40404 is coverage, o
   assert.notEqual(datetime_to, ex.datetime_to);
 });
 
+test('sandbox run: a collect answering not ready (20100, 40602) is pending, not a failure (#72)', async () => {
+  const post = fixture('serp-google-organic-task-post');
+  const { fetch } = fakeFetch((url) => {
+    const path = new URL(url).pathname;
+    if (path === '/v3/serp/google/organic/task_post') return json(post);
+    if (path.includes('/task_get/advanced/')) return json(taskCode(20100, 'Task Created.'));
+    if (path.includes('/task_get/regular/')) return json(taskCode(40602, 'Task In Queue.'));
+    if (path.includes('/task_get/html/')) return json(taskCode(40501, "Invalid Field: 'x'."));
+    throw new Error(`unexpected ${url}`);
+  });
+  const { failures, pending } = await sandboxRun(
+    { env, fetch, now: NOW, sleep: async () => {} },
+    (p) => p === '/v3/serp/google/organic/task_post',
+  );
+  assert.deepEqual(pending, [
+    '/v3/serp/google/organic/task_get/advanced/{id}',
+    '/v3/serp/google/organic/task_get/regular/{id}',
+  ]);
+  // Each posted id is collected: the 40501 fails once per id.
+  assert.ok(failures.length > 0);
+  for (const f of failures) {
+    assert.match(f, /^\/v3\/serp\/google\/organic\/task_get\/html\/\{id\}: exit 1 \[40501\]/);
+  }
+});
+
 // Vendor rules from the spec field docs; a body outside them gets the sandbox's 40501.
 // Vendor example dates are UTC; a ` +00:00` suffix (spec f80d358) is dropped.
 const at = (v: string) => Date.parse(`${v.slice(0, 19).replace(' ', 'T')}Z`);

@@ -1,8 +1,8 @@
 // pnpm test:sandbox (seam 3, docs/spec/testing.md): every request example through `dfs --sandbox`
 // on the overlaid snapshot, unmodified but for time-bound dates, Standard tasks collected, plus
 // the id_list hand path.
-// Fails on a new 40404 or any other error; writes the 40404 file. Mac only: the DataForSEO login
-// never goes to GitHub.
+// Fails on a new 40404 or any other error; a collect that is not ready counts as pending (#72).
+// Writes the 40404 file. Mac only: the DataForSEO login never goes to GitHub.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -113,16 +113,20 @@ function errorCodes(envelopes: unknown[]): number[] {
 // First stderr line after the `dfs: 2xxxx <path> …` status lines: the reason.
 const reason = (s: string) => s.split('\n').find((l) => !l.startsWith('dfs: 2')) ?? '';
 const INVALID = new Set([40501, 40506]); // invalid field or value: fails even at exit 0
+// Not ready: 20100 (no error code) or these, exit 6. The sandbox gives some collects a canned
+// not-ready answer that never changes (2026-12-03, #72); the API accepted the request.
+const NOT_READY = new Set([40601, 40602]);
 
 export async function sandboxRun(
   io: Pick<Io, 'env' | 'fetch' | 'now' | 'sleep'>,
   only: (path: string) => boolean = () => true,
-): Promise<{ uncovered: string[]; failures: string[] }> {
+): Promise<{ uncovered: string[]; failures: string[]; pending: string[] }> {
   const now = io.now ?? Date.now;
   const base: Io = { ...io, env: sandboxEnv(io.env, now) } as Io;
   const catalog = openCatalog(base.env);
   const uncovered = new Set<string>();
   const failures: string[] = [];
+  const pending = new Set<string>();
 
   const judge = (path: string, s: Sent) => {
     const codes = errorCodes(s.envelopes);
@@ -146,7 +150,10 @@ export async function sandboxRun(
     for (const c of collectPaths(level).values()) {
       for (const id of ids) {
         const words = c.words.map((w) => (w.startsWith('<') ? id : w));
-        judge(c.path, await send([...words, '--sandbox'], base));
+        const got = await send([...words, '--sandbox'], base);
+        if (got.exit === 6 && errorCodes(got.envelopes).every((code) => NOT_READY.has(code))) {
+          pending.add(c.path);
+        } else judge(c.path, got);
       }
     }
   }
@@ -197,7 +204,11 @@ export async function sandboxRun(
     while (next < jobs.length) await jobs[next++]();
   };
   await Promise.all(Array.from({ length: POOL }, worker));
-  return { uncovered: [...uncovered].sort(), failures: failures.sort() };
+  return {
+    uncovered: [...uncovered].sort(),
+    failures: failures.sort(),
+    pending: [...pending].sort(),
+  };
 }
 
 // New 40404 paths fail the run; no committed file yet means a first run, with nothing new.
@@ -225,15 +236,17 @@ async function main(): Promise<number> {
     throw new Error('Mac only, never in CI: the DataForSEO login never goes to GitHub');
   }
   const root = join(import.meta.dirname, '..');
-  const { uncovered, failures } = await sandboxRun({ env: process.env, fetch });
+  const { uncovered, failures, pending } = await sandboxRun({ env: process.env, fetch });
   const { sha, date } = readSnapshot();
   const coverage: Coverage = { sha, date, paths: uncovered };
   writeFileSync(join(root, COVERAGE_FILE), `${JSON.stringify(coverage, null, 2)}\n`);
   const fresh = newUncovered(uncovered, committedCoverage(root));
   for (const p of fresh) failures.push(`${p}: new 40404 (not in committed ${COVERAGE_FILE})`);
   for (const f of failures) process.stderr.write(`test:sandbox: ${f}\n`);
+  for (const p of pending)
+    process.stderr.write(`test:sandbox: ${p}: not ready (pending, not a failure)\n`);
   process.stdout.write(
-    `test:sandbox: ${failures.length === 0 ? 'ok' : `${failures.length} failures`}, ${uncovered.length} paths 40404 (spec ${sha.slice(0, 7)}, ${date.slice(0, 10)})\n`,
+    `test:sandbox: ${failures.length === 0 ? 'ok' : `${failures.length} failures`}, ${uncovered.length} paths 40404, ${pending.length} collects not ready (spec ${sha.slice(0, 7)}, ${date.slice(0, 10)})\n`,
   );
   return failures.length === 0 ? 0 : 1;
 }
