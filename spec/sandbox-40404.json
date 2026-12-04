@@ -1,9 +1,11 @@
 {
-  "sha": "8f328672ebeee868fa804714e2a486a2a49c6e52",
-  "date": "2026-11-13T16:44:16Z",
+  "sha": "f80d358027ae9a427b6c16c31d23e1ac1d6d1956",
+  "date": "2026-11-22T16:36:42Z",
   "paths": [
     "/v3/ai_optimization/claude/llm_responses/live",
     "/v3/ai_optimization/claude/llm_responses/task_get/{id}",
+    "/v3/ai_optimization/gemini/llm_responses/live",
+    "/v3/ai_optimization/gemini/llm_responses/task_get/{id}",
     "/v3/ai_optimization/id_list",
     "/v3/app_data/id_list",
     "/v3/backlinks/id_list",
