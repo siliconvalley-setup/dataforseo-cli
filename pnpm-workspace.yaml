@@ -1,0 +1,3 @@
+# shortcut: lets pnpm install Biome 2.6.10 before the minimum release age; delete after 2026-12-04 09:22 UTC.
+minimumReleaseAgeExclude:
+  - "@biomejs/*@2.6.10"
