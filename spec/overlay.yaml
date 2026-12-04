@@ -221,3 +221,11 @@ actions:
         type: string
       name:
         type: string
+# Vendor models list and sandbox, 2026-12-03 (#70): gemini-2.5-flash is gone; the example gives 40501.
+# gemini-2.5-flash-lite is listed with web search and task_post support.
+- target: $['paths']['/v3/ai_optimization/gemini/llm_responses/live']['post']['requestBody']['content']['application/json']['schema']['example'][0]
+  update:
+    model_name: gemini-2.5-flash-lite
+- target: $['paths']['/v3/ai_optimization/gemini/llm_responses/task_post']['post']['requestBody']['content']['application/json']['schema']['example'][0]
+  update:
+    model_name: gemini-2.5-flash-lite

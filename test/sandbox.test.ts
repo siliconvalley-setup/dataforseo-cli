@@ -145,6 +145,20 @@ test('spec: merchant/amazon/sellers example carries an Amazon language_code', ()
   ]);
 });
 
+test('spec: gemini llm_responses examples name a model the vendor still serves', () => {
+  const model = (path: string) => {
+    const ep = openCatalog().endpoints.find((e) => e.path === path);
+    const example = ep?.op.requestBody?.content?.['application/json']?.schema?.example;
+    return (example as { model_name?: string }[] | undefined)?.[0]?.model_name;
+  };
+  // Vendor models list, 2026-12-03 (#70): gemini-2.5-flash is gone (40501).
+  assert.equal(model('/v3/ai_optimization/gemini/llm_responses/live'), 'gemini-2.5-flash-lite');
+  assert.equal(
+    model('/v3/ai_optimization/gemini/llm_responses/task_post'),
+    'gemini-2.5-flash-lite',
+  );
+});
+
 test('sandbox run: an exit with no API answer (missing login) fails', async () => {
   const { failures } = await sandboxRun(
     { env: {}, fetch: () => Promise.reject(new Error('no call')), now: NOW },
