@@ -4,29 +4,11 @@ import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { parse } from 'yaml';
-import {
-  COMMITS_URL,
-  checkSpec,
-  newestCommit,
-  rawUrl,
-  readOverlay,
-  readSnapshot,
-  SPEC_DIR,
-} from '../src/catalog.ts';
+import { checkSpec, readOverlay, readSnapshot, SPEC_DIR, type Spec } from '../src/catalog.ts';
 import { applyOverlay } from '../src/overlay.ts';
+import { newestSpec } from './newest-spec.ts';
 
-async function get(url: string, accept: string): Promise<Response> {
-  const res = await fetch(url, { headers: { accept } });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res;
-}
-
-const { sha, date } = newestCommit(
-  await (await get(COMMITS_URL, 'application/vnd.github+json')).json(),
-);
-const text = await (await get(rawUrl(sha), '*/*')).text();
-const spec = parse(text);
+const { sha, date, spec } = await newestSpec({ env: process.env, fetch });
 
 const target = join(SPEC_DIR, 'snapshot.json');
 const previous = existsSync(target) ? Object.keys(readSnapshot().spec.paths).length : undefined;
@@ -46,5 +28,5 @@ await writeFile(tmp, `${JSON.stringify({ sha, date, spec }, null, 2)}\n`, {
 });
 await rename(tmp, target);
 process.stdout.write(
-  `spec/snapshot.json: ${sha.slice(0, 7)} ${date}, ${Object.keys(spec.paths).length} paths\n`,
+  `spec/snapshot.json: ${sha.slice(0, 7)} ${date}, ${Object.keys((spec as Spec).paths).length} paths\n`,
 );

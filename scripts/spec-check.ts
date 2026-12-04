@@ -1,14 +1,10 @@
 // pnpm spec:check: drift check of the newest master vendor spec, conditions 1-7
 // (docs/spec/workflows-release.md). Network script; spec.yml runs it weekly, never ci.yml.
 import { appendFileSync } from 'node:fs';
-import { parse } from 'yaml';
 import {
-  COMMITS_URL,
   catalogOf,
   checkSpec,
   collectPaths,
-  newestCommit,
-  rawUrl,
   readOverlay,
   readSnapshot,
   type Spec,
@@ -20,6 +16,7 @@ import { applyOverlay } from '../src/overlay.ts';
 import { plan, TWENTY_TASK_PATHS } from '../src/planner.ts';
 import { FREE, isFree, RULES, ruleFor, USER_DATA } from '../src/pricing.ts';
 import { deref, fields } from '../src/schema.ts';
+import { newestSpec } from './newest-spec.ts';
 
 export type Problem = { condition: number; detail: string };
 const FILTERS = /^(.+_)?filters$/;
@@ -79,12 +76,6 @@ export function specProblems(spec: unknown, overlay: unknown): Problem[] {
   return out.sort((a, b) => a.condition - b.condition);
 }
 
-async function get(url: string, accept: string): Promise<Response> {
-  const res = await fetch(url, { headers: { accept, 'user-agent': 'dfs-spec-check' } });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res;
-}
-
 // The job summary: paths added and removed against the committed snapshot, then the problems.
 export function report(
   spec: unknown,
@@ -111,10 +102,8 @@ export function report(
 }
 
 async function main(): Promise<number> {
-  const { sha, date } = newestCommit(
-    await (await get(COMMITS_URL, 'application/vnd.github+json')).json(),
-  );
-  const { text, failed } = report(parse(await (await get(rawUrl(sha), '*/*')).text()), sha, date);
+  const { sha, date, spec } = await newestSpec({ env: process.env, fetch });
+  const { text, failed } = report(spec, sha, date);
   process.stdout.write(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
   return failed ? 1 : 0;
