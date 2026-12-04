@@ -177,17 +177,26 @@ test('fixtures: prune keeps 3 entries per array; a recorded Live fixture renders
   assert.equal(r.stdout.trim().split('\n').length >= 2, true);
 });
 
-test('publish.yml: tag v*, OIDC, staged publish with provenance, no npm token', () => {
+test('publish.yml: tag v*, OIDC, staged publish with provenance, no npm token, job token to the gate', () => {
   const text = readFileSync(join(root, '.github/workflows/publish.yml'), 'utf8');
   const wf = parse(text);
   assert.deepEqual(wf.on, { push: { tags: ['v*'] } });
   assert.equal(wf.permissions['id-token'], 'write');
   assert.doesNotMatch(text, /secrets\.|NPM_TOKEN|NODE_AUTH_TOKEN/);
-  const steps: { uses?: string; run?: string }[] = wf.jobs.publish.steps;
+  const steps: { uses?: string; run?: string; env?: Record<string, string> }[] =
+    wf.jobs.publish.steps;
   for (const s of steps) if (s.uses) assert.match(s.uses, /^actions\//);
   const runs = steps.map((s) => s.run ?? '');
   assert.ok(runs.includes('npm stage publish --provenance'));
   assert.ok(!runs.some((r) => /npm publish/.test(r)), 'no direct publish');
+  // spec:check in the gate gets the job's read-only token (#67); install steps get none.
+  assert.equal(wf.permissions.contents, 'read');
+  const withToken = steps.filter((s) => s.env?.GITHUB_TOKEN !== undefined);
+  assert.deepEqual(
+    withToken.map((s) => s.run),
+    ['npm stage publish --provenance'],
+  );
+  assert.match(withToken[0].env?.GITHUB_TOKEN ?? '', /^\$\{\{ github\.token \}\}$/);
 });
 
 test('prepublishOnly gate: typecheck, lint, test, spec:check, build, pack check', () => {
