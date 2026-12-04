@@ -25,6 +25,8 @@ dfs reads the owner's DataForSEO login from the environment. A malicious dfs ver
 
 A second, human step on npm stops a hijacked job from shipping. OIDC removes a stored publish token.
 
+Exception (2026-12-04, 0.2.2): after the repository move to `siliconvalley-setup`, npm's OIDC token exchange answered 404 `package not found` (npm/cli#9969), so `publish.yml` could not stage. The owner published 0.2.2 by hand with own npm login and 2FA: no provenance. The decision stands; the runbook (step 4) records the blocker.
+
 ## Source
 
 [Workflows](/spec/workflows-release.md) (`publish.yml`, Release scope, runbook); [user story 55](/spec/user-stories-2.md).
