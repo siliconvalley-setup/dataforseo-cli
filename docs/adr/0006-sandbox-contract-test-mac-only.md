@@ -25,7 +25,7 @@ Stubbed-`fetch` tests miss transport faults: open-seo's gzip regression passed t
 
 Real wire behaviour checked before each release, at $0, with no secret outside the owner's machine.
 
-Amended (2026-11-08, #26): was "each example unmodified". Fixed vendor dates fail once time passes (13 examples red on every run); a known-failure list would hide value faults on those paths. `merchant/amazon/sellers` `language_code` `en` → `en_US` by overlay (vendor field docs).
+Amended (2026-11-08, #26): was "each example unmodified". Fixed vendor dates fail once time passes (13 examples red on every run); a known-failure list would hide value faults on those paths. `merchant/amazon/sellers` `language_code` `en` → `en_US` by overlay (vendor field docs); since spec `f80d358` the vendor example carries `en_US`, overlay action removed (#65).
 
 ## Source
 

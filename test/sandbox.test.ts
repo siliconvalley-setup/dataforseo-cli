@@ -76,15 +76,17 @@ test('sandbox run: examples and collects go to the sandbox; 40404 is coverage, o
   );
   // The hand path carries the body of the serp/id_list example, dates moved into the window.
   const hand = calls.find((c) => c.url.endsWith('/v3/ai_optimization/id_list'));
-  const { datetime_from, datetime_to, ...rest } = JSON.parse(String(hand?.init?.body))[0];
+  const body = JSON.parse(String(hand?.init?.body))[0];
   const ex =
     spec.paths['/v3/serp/id_list'].post.requestBody.content['application/json'].schema.example[0];
-  assert.deepEqual(rest, { limit: ex.limit, include_metadata: ex.include_metadata });
+  const { datetime_from, datetime_to } = body;
+  assert.deepEqual(body, { ...ex, datetime_from, datetime_to });
   assert.notEqual(datetime_to, ex.datetime_to);
 });
 
 // Vendor rules from the spec field docs; a body outside them gets the sandbox's 40501.
-const at = (v: string) => Date.parse(`${v.replace(' ', 'T')}Z`);
+// Vendor example dates are UTC; a ` +00:00` suffix (spec f80d358) is dropped.
+const at = (v: string) => Date.parse(`${v.slice(0, 19).replace(' ', 'T')}Z`);
 function vendorWindow(path: string, task: Record<string, string>): string | undefined {
   const now = NOW();
   if (path.endsWith('/id_list')) {
@@ -123,8 +125,9 @@ test('sandbox run: time-bound example dates move into the vendor window, span an
   ]) {
     const ex = spec.paths[path].post.requestBody.content['application/json'].schema.example[0];
     const sent = JSON.parse(String(calls.find((c) => c.url.endsWith(path))?.init?.body))[0];
+    assert.ok(Number.isFinite(span(ex, a, b)), `${path} example dates parse`);
     assert.equal(span(sent, a, b), span(ex, a, b), `${path} span`);
-    assert.match(sent[a], ex[a].length === 10 ? /^\d{4}-\d\d-\d\d$/ : /^\S+ \d\d:\d\d:\d\d$/);
+    assert.equal(sent[a].replace(/\d/g, '0'), ex[a].replace(/\d/g, '0'), `${path} date form`);
     assert.deepEqual(
       { ...sent, [a]: 0, [b]: 0 },
       { ...ex, [a]: 0, [b]: 0 },
@@ -133,7 +136,7 @@ test('sandbox run: time-bound example dates move into the vendor window, span an
   }
 });
 
-test('overlay: merchant/amazon/sellers example carries an Amazon language_code', () => {
+test('spec: merchant/amazon/sellers example carries an Amazon language_code', () => {
   const ep = openCatalog().endpoints.find(
     (e) => e.path === '/v3/merchant/amazon/sellers/task_post',
   );

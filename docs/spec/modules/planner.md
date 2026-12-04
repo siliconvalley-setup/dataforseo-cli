@@ -16,7 +16,7 @@ status: stable
    - **`--params` (#63).** A JSON object of query parameters, checked against the endpoint's `in: query` parameters.
      - Exit 3: an endpoint with no query parameters; text that is not JSON or not an object; a value that is not a string, number or boolean.
      - Exit 3 also: an unknown name or a wrong type (`params.<name>: …`). `--no-validate` makes these two warnings, as for body fields ([ADR 0008](/adr/0008-vendor-overlay-strict-validation.md)).
-     - Shortcut: scalar values only. No query parameter of spec `8f32867` is an array or object.
+     - Shortcut: scalar values only. No query parameter of spec `f80d358` is an array or object.
      - Query string: names sorted, values as text, such as `?resolve_goto_urls=true`. It joins the concrete path. The URL, the Store `path` and the Reuse key carry it.
      - Callers: plain call and `--page-all` (its rerun line repeats `--params`).
      - `+run` and `+collect` refuse `--params` (exit 3). Their collect calls send no query parameters (vendor defaults).
